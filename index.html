@@ -20,6 +20,22 @@ h1{font:500 clamp(40px,9vw,58px)/1.05 Georgia,serif;letter-spacing:-.04em;margin
 @media(max-width:430px){body{padding:9px}.content{padding:24px 19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
+
+/* Living, animated response atmosphere */
+#responseScreen::before,#responseScreen::after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%;filter:blur(2px);will-change:transform,opacity}
+#responseScreen::before{width:min(78vw,620px);height:min(78vw,620px);left:-22%;top:-18%;background:radial-gradient(circle,#d66b9b35 0%,#a34d8a18 42%,transparent 70%);animation:auroraOne 11s ease-in-out infinite alternate}
+#responseScreen::after{width:min(70vw,560px);height:min(70vw,560px);right:-24%;bottom:-20%;background:radial-gradient(circle,#d8bd7e2c 0%,#a36b9120 44%,transparent 72%);animation:auroraTwo 13s ease-in-out infinite alternate}
+#responseScreen .response-card{animation:cardIn .85s cubic-bezier(.2,.8,.2,1) both,cardBreath 5s ease-in-out 1s infinite}
+#responseScreen .response-symbol{animation:symbolPulse 2.2s ease-in-out infinite,symbolFloat 4s ease-in-out infinite}
+#responseScreen .particle{will-change:transform,opacity;user-select:none}
+@keyframes auroraOne{0%{transform:translate3d(0,0,0) scale(.85);opacity:.55}100%{transform:translate3d(22vw,18vh,0) scale(1.25);opacity:1}}
+@keyframes auroraTwo{0%{transform:translate3d(0,0,0) scale(1.1);opacity:.45}100%{transform:translate3d(-20vw,-16vh,0) scale(.8);opacity:.95}}
+@keyframes cardBreath{0%,100%{box-shadow:0 28px 100px #0009,0 0 0 #f2a4c800}50%{box-shadow:0 30px 110px #000a,0 0 38px #f2a4c81c}}
+@keyframes symbolFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+#responseScreen.option-yes{background:radial-gradient(ellipse at 50% 18%,#71415b 0%,#2b1c2e 48%,#15111b 100%)}
+#responseScreen.option-cuddle{background:radial-gradient(ellipse at 50% 18%,#604052 0%,#2b1b2b 48%,#15111b 100%)}
+#responseScreen.option-maybe{background:radial-gradient(ellipse at 50% 18%,#51435e 0%,#211d31 48%,#11131d 100%)}
+
 /* Full-screen answer reveal */
 #responseScreen{position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 18%,#56364d 0%,#241a2a 48%,#15111b 100%);isolation:isolate}
 #responseScreen.active{display:grid;animation:screenIn .65s ease both}
@@ -83,11 +99,11 @@ function showResponse(kind){
  const c=configs[kind],screen=$('responseScreen');
  screen.className='active '+c.cls;
  screen.innerHTML='<div class="response-card"><div class="response-kicker">'+c.kicker+'</div><div class="response-symbol">'+c.symbol+'</div><h2>'+c.title+'</h2><p class="response-copy">'+c.copy+'</p><div class="response-signoff">'+c.sign+'</div></div>';
- for(let i=0;i<42;i++){
+ for(let i=0;i<64;i++){
   const p=document.createElement('span');p.className='particle';p.textContent=c.particles[i%c.particles.length];
   p.style.setProperty('--x',(Math.random()*100)+'vw');p.style.setProperty('--y',(Math.random()*100)+'vh');
   p.style.setProperty('--size',(12+Math.random()*22)+'px');p.style.setProperty('--delay',(-Math.random()*12)+'s');
-  p.style.setProperty('--duration',(8+Math.random()*9)+'s');p.style.setProperty('--sway',(-90+Math.random()*180)+'px');
+  p.style.setProperty('--duration',(7+Math.random()*10)+'s');p.style.setProperty('--sway',(-130+Math.random()*260)+'px');
   screen.appendChild(p);
  }
  document.body.style.overflow='hidden';
