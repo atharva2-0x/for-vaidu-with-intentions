@@ -16,8 +16,7 @@ h1{font:500 clamp(40px,9vw,58px)/1.05 Georgia,serif;letter-spacing:-.04em;margin
 .question{max-width:470px;margin:auto;color:var(--muted)}#answer{min-height:52px;margin-top:18px;color:var(--gold)}
 #secretButton{display:none;margin-top:10px;background:transparent;border-style:dashed;color:var(--pink)}
 #secretNote{display:none;text-align:left;margin:14px auto 0;padding:19px;max-width:470px;border:1px dashed #a36b91;border-radius:16px;background:#1b1420;color:#ead9e4}
-.small{font:11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}#restart{display:none;margin:12px auto 0;background:transparent}
-.footer{text-align:center;padding:0 20px 22px;color:#a38da0;font:11px system-ui}
+.small{font:11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}.footer{text-align:center;padding:0 20px 22px;color:#a38da0;font:11px system-ui}
 @media(max-width:430px){body{padding:9px}.content{padding:24px 19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head><body><main><section class="card">
@@ -43,18 +42,18 @@ h1{font:500 clamp(40px,9vw,58px)/1.05 Georgia,serif;letter-spacing:-.04em;margin
 <div id="secretNote"><div class="small">A small confession · strictly off the record</div>
 <p>Not gonna lie, you have become a rather interesting variable in my otherwise predictable equation.</p>
 <p>And yes, I'd take that risk. Even with your occassionally questionable decision-making. 😉</p></div>
-<button id="restart" type="button">Start over</button></section></div>
+</section></div>
 <div class="footer">Built with questionable levels of overthinking. For someone worth it.</div>
 </section></main>
 <script>
 (()=>{const $=id=>document.getElementById(id);
 $('continue').addEventListener('click',()=>{$('continue').disabled=true;$('reveal').style.display='block';$('reveal').scrollIntoView({behavior:'smooth',block:'nearest'});$('secretButton').style.display='inline-block'});
 function logChoice(choice){fetch('https://formspree.io/f/mvkrbqwp',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({response:choice,submitted_at:new Date().toISOString(),page:'Vaidu proposal'})}).catch(()=>{});}
-function respond(msg,celebrate){$('answer').textContent=msg;$('restart').style.display='inline-block';if(celebrate)for(let i=0;i<20;i++){const e=document.createElement('span');e.textContent=i%2?'♥':'✦';e.style.cssText='position:fixed;left:'+Math.random()*100+'vw;top:78vh;color:#f2a4c8;font-size:22px;pointer-events:none;z-index:5;transition:transform 1.4s,opacity 1.4s';document.body.appendChild(e);requestAnimationFrame(()=>{e.style.transform='translateY(-180px)';e.style.opacity='0'});setTimeout(()=>e.remove(),1500)}}
+function respond(msg,celebrate){$('answer').textContent=msg;if(celebrate)for(let i=0;i<20;i++){const e=document.createElement('span');e.textContent=i%2?'♥':'✦';e.style.cssText='position:fixed;left:'+Math.random()*100+'vw;top:78vh;color:#f2a4c8;font-size:22px;pointer-events:none;z-index:5;transition:transform 1.4s,opacity 1.4s';document.body.appendChild(e);requestAnimationFrame(()=>{e.style.transform='translateY(-180px)';e.style.opacity='0'});setTimeout(()=>e.remove(),1500)}}
 $('yes').addEventListener('click',()=>{logChoice('Yess! Let’s see together where it goes (my green forest)');respond('♥ My green forest? I’m holding you to that. Now come here.',true)});
 $('date').addEventListener('click',()=>{logChoice('Ask me properly with a cuddle');respond('A cuddle request? Noted. I was hoping you’d say that. 🤍',false)});
 $('think').addEventListener('click',()=>{logChoice('Obvious maybe…');respond('I had a feeling that was your answer… but I still wanted to hear it from you. 😉',false)});
 $('secretButton').addEventListener('click',()=>{const n=$('secretNote');n.style.display=n.style.display==='block'?'none':'block';if(n.style.display==='block')n.scrollIntoView({behavior:'smooth',block:'nearest'})});
-$('restart').addEventListener('click',()=>{$('continue').disabled=false;$('reveal').style.display='none';$('answer').textContent='';$('secretNote').style.display='none';$('secretButton').style.display='none';$('restart').style.display='none';$('startActions').scrollIntoView({behavior:'smooth',block:'center'})});
+
 })();
 </script></body></html>
