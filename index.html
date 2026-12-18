@@ -19,6 +19,29 @@ h1{font:500 clamp(40px,9vw,58px)/1.05 Georgia,serif;letter-spacing:-.04em;margin
 .small{font:11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}.footer{text-align:center;padding:0 20px 22px;color:#a38da0;font:11px system-ui}
 @media(max-width:430px){body{padding:9px}.content{padding:24px 19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Full-screen answer reveal */
+#responseScreen{position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 18%,#56364d 0%,#241a2a 48%,#15111b 100%);isolation:isolate}
+#responseScreen.active{display:grid;animation:screenIn .65s ease both}
+#responseScreen .response-card{position:relative;z-index:2;width:min(100%,560px);padding:clamp(28px,7vw,52px) clamp(22px,6vw,42px);text-align:center;border:1px solid #9b718e88;border-radius:28px;background:linear-gradient(145deg,#342538ed,#201824f2);box-shadow:0 28px 100px #0009;backdrop-filter:blur(12px);animation:cardIn .85s cubic-bezier(.2,.8,.2,1) both}
+#responseScreen .response-kicker{font:11px system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#responseScreen .response-symbol{font-size:clamp(54px,13vw,82px);line-height:1.2;margin:15px 0 8px;filter:drop-shadow(0 0 22px #f2a4c877);animation:symbolPulse 2.2s ease-in-out infinite}
+#responseScreen h2{font:500 clamp(36px,9vw,54px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:10px 0 16px}
+#responseScreen .response-copy{max-width:390px;margin:0 auto;color:#d8c7d3;font-size:17px}
+#responseScreen .response-signoff{margin-top:28px;color:var(--gold);font:11px system-ui;letter-spacing:.13em;text-transform:uppercase}
+#responseScreen .particle{position:absolute;z-index:1;top:-12vh;left:var(--x);font-size:var(--size);opacity:0;pointer-events:none;filter:drop-shadow(0 4px 8px #0005);animation:petalFall var(--duration) linear var(--delay) infinite}
+#responseScreen.option-cuddle .particle{animation-name:heartFloat;top:var(--y)}
+#responseScreen.option-maybe .particle{animation-name:starDrift;top:var(--y)}
+#responseScreen.option-yes .response-card{border-color:#d89bbd99}
+#responseScreen.option-cuddle .response-card{border-color:#d5a4b888}
+#responseScreen.option-maybe .response-card{border-color:#d8c79b99}
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes symbolPulse{50%{transform:scale(1.09) rotate(-4deg)}}
+@keyframes petalFall{0%{transform:translate3d(0,-12vh,0) rotate(0deg);opacity:0}10%{opacity:.95}90%{opacity:.8}100%{transform:translate3d(var(--sway),115vh,0) rotate(640deg);opacity:0}}
+@keyframes heartFloat{0%{transform:translate3d(0,25vh,0) scale(.7) rotate(-12deg);opacity:0}15%{opacity:.9}85%{opacity:.75}100%{transform:translate3d(var(--sway),-85vh,0) scale(1.25) rotate(18deg);opacity:0}}
+@keyframes starDrift{0%{transform:translate3d(0,15vh,0) scale(.4) rotate(0);opacity:0}20%{opacity:1}80%{opacity:.8}100%{transform:translate3d(var(--sway),-90vh,0) scale(1.3) rotate(180deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#responseScreen.active,.response-card,.response-symbol,.particle{animation:none!important}}
 </style></head><body><main><section class="card">
 <div class="top"><span>A little something for you</span><span>✦</span></div><div class="content">
 <div class="eyebrow">A tiny detour from your usual CFA spreadsheets</div>
@@ -45,14 +68,33 @@ h1{font:500 clamp(40px,9vw,58px)/1.05 Georgia,serif;letter-spacing:-.04em;margin
 </section></div>
 <div class="footer">Built with questionable levels of overthinking. For someone worth it.</div>
 </section></main>
+<section id="responseScreen" aria-live="polite" aria-label="Your response"></section>
 <script>
 (()=>{const $=id=>document.getElementById(id);
 $('continue').addEventListener('click',()=>{$('continue').disabled=true;$('reveal').style.display='block';$('reveal').scrollIntoView({behavior:'smooth',block:'nearest'});$('secretButton').style.display='inline-block'});
 function logChoice(choice){fetch('https://formspree.io/f/mvkrbqwp',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({response:choice,submitted_at:new Date().toISOString(),page:'Vaidu proposal'})}).catch(()=>{});}
-function respond(msg,celebrate){$('answer').textContent=msg;if(celebrate)for(let i=0;i<20;i++){const e=document.createElement('span');e.textContent=i%2?'♥':'✦';e.style.cssText='position:fixed;left:'+Math.random()*100+'vw;top:78vh;color:#f2a4c8;font-size:22px;pointer-events:none;z-index:5;transition:transform 1.4s,opacity 1.4s';document.body.appendChild(e);requestAnimationFrame(()=>{e.style.transform='translateY(-180px)';e.style.opacity='0'});setTimeout(()=>e.remove(),1500)}}
-$('yes').addEventListener('click',()=>{logChoice('Yess! Let’s see together where it goes (my green forest)');respond('♥ My green forest? I’m holding you to that. Now come here.',true)});
-$('date').addEventListener('click',()=>{logChoice('Ask me properly with a cuddle');respond('A cuddle request? Noted. I was hoping you’d say that. 🤍',false)});
-$('think').addEventListener('click',()=>{logChoice('Obvious maybe…');respond('I had a feeling that was your answer… but I still wanted to hear it from you. 😉',false)});
+
+function showResponse(kind){
+ const configs={
+  yes:{cls:'option-yes',symbol:'🌸',kicker:'well, look at that',title:'My green forest. ♥',copy:'I was hoping you’d say that. Here’s to the little adventures, the ridiculous conversations, and seeing where this takes us.',sign:'come here, you.',particles:['🌸','🌷','✿','💗','🌼']},
+  cuddle:{cls:'option-cuddle',symbol:'🤍',kicker:'a very reasonable request',title:'Cuddle it is.',copy:'I can work with that. Though I should warn you, I’m rather good at making a cuddle last longer than planned.',sign:'consider this your hug, for now.',particles:['♡','♥','🤍','🌷','💕']},
+  maybe:{cls:'option-maybe',symbol:'✨',kicker:'playing it mysterious, are we?',title:'Obvious maybe…',copy:'I’ll take that little maybe and raise you one coffee, a proper conversation, and absolutely no pressure. Deal?',sign:'the plot thickens.',particles:['✦','✧','✨','♡','🌼']}
+ };
+ const c=configs[kind],screen=$('responseScreen');
+ screen.className='active '+c.cls;
+ screen.innerHTML='<div class="response-card"><div class="response-kicker">'+c.kicker+'</div><div class="response-symbol">'+c.symbol+'</div><h2>'+c.title+'</h2><p class="response-copy">'+c.copy+'</p><div class="response-signoff">'+c.sign+'</div></div>';
+ for(let i=0;i<42;i++){
+  const p=document.createElement('span');p.className='particle';p.textContent=c.particles[i%c.particles.length];
+  p.style.setProperty('--x',(Math.random()*100)+'vw');p.style.setProperty('--y',(Math.random()*100)+'vh');
+  p.style.setProperty('--size',(12+Math.random()*22)+'px');p.style.setProperty('--delay',(-Math.random()*12)+'s');
+  p.style.setProperty('--duration',(8+Math.random()*9)+'s');p.style.setProperty('--sway',(-90+Math.random()*180)+'px');
+  screen.appendChild(p);
+ }
+ document.body.style.overflow='hidden';
+}
+$('yes').addEventListener('click',()=>{logChoice('Yess! Let’s see together where it goes (my green forest)');showResponse('yes')});
+$('date').addEventListener('click',()=>{logChoice('Ask me properly with a cuddle');showResponse('cuddle')});
+$('think').addEventListener('click',()=>{logChoice('Obvious maybe…');showResponse('maybe')});
 $('secretButton').addEventListener('click',()=>{const n=$('secretNote');n.style.display=n.style.display==='block'?'none':'block';if(n.style.display==='block')n.scrollIntoView({behavior:'smooth',block:'nearest'})});
 
 })();
