@@ -36,7 +36,7 @@ h1{font:500 clamp(40px,9vw,58px)/1.05 Georgia,serif;letter-spacing:-.04em;margin
 <h2>So, Vaidu…<br><em>shall we see where this goes?</em></h2>
 <p class="question">I like talking to you. I like teasing you. And I'm definately curious about what this could become if we give it a real shot. No elaborate promises… just you and me, figuring it out.</p>
 <div class="actions" style="justify-content:center">
-<button class="primary" id="yes" type="button">Okay, let's see where this goes ♥</button><button id="date" type="button">Ask me properly over coffee ☕</button><button id="think" type="button">Hmm… let me think</button>
+<button class="primary" id="yes" type="button">Yess! Let’s see together where it goes (my green forest) ♥</button><button id="date" type="button">Ask me properly with a <s>hug</s> cuddle</button><button id="think" type="button">Obvious maybe…</button>
 </div><div id="answer" role="status"></div>
 <button id="secretButton" type="button">P.S. I saved a little confession for you</button>
 <div id="secretNote"><div class="small">A small confession · strictly off the record</div>
@@ -49,9 +49,9 @@ h1{font:500 clamp(40px,9vw,58px)/1.05 Georgia,serif;letter-spacing:-.04em;margin
 (()=>{const $=id=>document.getElementById(id);
 $('continue').addEventListener('click',()=>{$('continue').disabled=true;$('reveal').style.display='block';$('reveal').scrollIntoView({behavior:'smooth',block:'nearest'});$('secretButton').style.display='inline-block'});
 function respond(msg,celebrate){$('answer').textContent=msg;$('restart').style.display='inline-block';if(celebrate)for(let i=0;i<20;i++){const e=document.createElement('span');e.textContent=i%2?'♥':'✦';e.style.cssText='position:fixed;left:'+Math.random()*100+'vw;top:78vh;color:#f2a4c8;font-size:22px;pointer-events:none;z-index:5;transition:transform 1.4s,opacity 1.4s';document.body.appendChild(e);requestAnimationFrame(()=>{e.style.transform='translateY(-180px)';e.style.opacity='0'});setTimeout(()=>e.remove(),1500)}}
-$('yes').addEventListener('click',()=>respond('♥ Then let’s make this our first little yes. I’ll plan something worthy of it.',true));
-$('date').addEventListener('click',()=>respond('A date it is. I’ll bring the plans; you bring your best stories and that clever CFA brain.',false));
-$('think').addEventListener('click',()=>respond('Take your time. No pressure, no awkwardness. I meant what I said, and I respect your pace.',false));
+$('yes').addEventListener('click',()=>respond('♥ My green forest? I’m holding you to that. Now come here.',true));
+$('date').addEventListener('click',()=>respond('A cuddle request? Noted. I was hoping you’d say that. 🤍',false));
+$('think').addEventListener('click',()=>respond('I had a feeling that was your answer… but I still wanted to hear it from you. 😉',false));
 $('secretButton').addEventListener('click',()=>{const n=$('secretNote');n.style.display=n.style.display==='block'?'none':'block';if(n.style.display==='block')n.scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('restart').addEventListener('click',()=>{$('continue').disabled=false;$('reveal').style.display='none';$('answer').textContent='';$('secretNote').style.display='none';$('secretButton').style.display='none';$('restart').style.display='none';$('startActions').scrollIntoView({behavior:'smooth',block:'center'})});
 })();
